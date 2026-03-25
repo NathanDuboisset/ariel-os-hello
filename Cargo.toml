@@ -4,8 +4,16 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-ariel-os = { path = "build/imports/ariel-os/src/ariel-os", features = [] }
+ariel-os = { path = "build/imports/ariel-os/src/ariel-os", features = ["alloc", "bench"] }
 ariel-os-boards = { path = "build/imports/ariel-os/src/ariel-os-boards" }
+burn = { version = "0.21.0-pre.2", default-features = false }
+
+[features]
+# Exactly one of these modes must be enabled when building.
+train = ["burn/train", "burn/std", "burn/ndarray", "burn/vision"]
+run = ["burn/ndarray"]
+run_many = ["burn/ndarray"]
+
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = [
   'cfg(context, values(any()))',

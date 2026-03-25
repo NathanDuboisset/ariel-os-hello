@@ -1,3 +1,4 @@
 /target
 /build
+artifacts/
 .gdb_history
